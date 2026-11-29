@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#075e54">
+<title>CallZone — Connect instantly</title>
+<style>
+:root{--green:#075e54;--green2:#128c7e;--mint:#e7f5f1;--bg:#f4f7f6;--card:#fff;--text:#172321;--muted:#71807c;--line:#e6ece9;--shadow:0 10px 30px #153c3210}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text)}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:1100px;min-height:100vh;margin:auto;background:var(--card);box-shadow:var(--shadow);display:grid;grid-template-columns:360px 1fr}
+.sidebar{border-right:1px solid var(--line);min-height:100vh}.top{height:76px;background:var(--green);color:white;padding:16px 20px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px;letter-spacing:.2px}.logo{width:40px;height:40px;border-radius:14px;background:#fff;color:var(--green);display:grid;place-items:center;font-size:21px;font-weight:900}.top-actions{display:flex;gap:8px}.iconbtn{border:0;background:#ffffff20;color:inherit;border-radius:12px;width:38px;height:38px;font-size:18px}
+.search{padding:14px 16px;border-bottom:1px solid var(--line)}.search input{width:100%;border:0;outline:0;background:#f1f5f3;padding:12px 14px;border-radius:12px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}.tab{border:0;background:white;padding:13px 3px;color:var(--muted);font-size:13px;font-weight:650;border-bottom:3px solid transparent}.tab.active{color:var(--green);border-color:var(--green)}
+.list{padding:8px}.person{display:flex;align-items:center;gap:12px;padding:13px 10px;border-radius:14px;cursor:pointer}.person:hover,.person.selected{background:#edf7f4}.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:white;font-weight:800;flex:none;background:linear-gradient(135deg,#27a99a,#075e54)}.person-info{min-width:0;flex:1}.person-name{font-weight:700;font-size:14px}.preview{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}.time{font-size:10px;color:var(--muted)}
+.main{display:flex;flex-direction:column;min-height:100vh;background:#f8fbfa}.welcome{margin:auto;text-align:center;padding:30px;max-width:520px}.hero-logo{width:88px;height:88px;margin:0 auto 20px;border-radius:28px;background:var(--mint);color:var(--green);display:grid;place-items:center;font-size:42px}.welcome h1{font-size:30px;margin:0 0 10px}.welcome p{color:var(--muted);line-height:1.65}.pill{display:inline-block;background:var(--mint);color:var(--green);padding:8px 13px;border-radius:30px;font-size:12px;font-weight:700}
+.chathead{display:flex;align-items:center;gap:12px;padding:15px 20px;background:white;border-bottom:1px solid var(--line)}.chathead .person-name{font-size:15px}.chathead .preview{margin-top:3px}.chat-actions{margin-left:auto;display:flex;gap:8px}.chatbody{flex:1;padding:22px;overflow:auto;background-color:#eef5f2;background-image:radial-gradient(#d9e8e2 1px,transparent 1px);background-size:18px 18px}.bubble{max-width:75%;padding:12px 14px;margin:8px 0;border-radius:15px;background:white;box-shadow:0 2px 8px #153c320a;font-size:14px;line-height:1.45}.bubble.mine{margin-left:auto;background:#d9fdd3}.stamp{display:block;text-align:right;color:#7a8a84;font-size:10px;margin-top:5px}.composer{display:flex;gap:9px;padding:14px;background:white;border-top:1px solid var(--line)}.composer input{flex:1;min-width:0;border:0;outline:0;background:#f1f5f3;border-radius:24px;padding:13px 16px}.send{border:0;background:var(--green2);color:white;width:46px;height:46px;border-radius:50%;font-size:18px}
+.sectionhead{padding:20px 22px;background:white;border-bottom:1px solid var(--line);font-size:19px;font-weight:800}.empty{margin:auto;text-align:center;color:var(--muted);padding:25px}.empty strong{display:block;color:var(--text);font-size:18px;margin:12px}.primary{border:0;background:var(--green2);color:white;border-radius:12px;padding:12px 16px;font-weight:700}.notice{font-size:12px;color:var(--muted);padding:12px 18px;border-top:1px solid var(--line);background:#fff}
+@media(max-width:720px){.app{display:block}.sidebar{min-height:auto;border-right:0}.main{min-height:55vh}.sidebar .list{max-height:44vh;overflow:auto}.main:has(.welcome){min-height:44vh}.top{height:66px}.welcome h1{font-size:25px}.chatbody{min-height:280px}.sectionhead{padding:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <header class="top">
+      <div class="brand"><div class="logo">C</div>CallZone</div>
+      <div class="top-actions"><button class="iconbtn" title="New chat" onclick="newChat()">＋</button><button class="iconbtn" title="More" onclick="showNotice('More settings will be connected after setup.')">⋮</button></div>
+    </header>
+    <div class="search"><input id="search" placeholder="Search chats" oninput="filterChats()" aria-label="Search chats"></div>
+    <nav class="tabs" aria-label="Main sections">
+      <button class="tab active" data-tab="Chats" onclick="switchTab('Chats',this)">Chats</button>
+      <button class="tab" data-tab="Calls" onclick="switchTab('Calls',this)">Calls</button>
+      <button class="tab" data-tab="Status" onclick="switchTab('Status',this)">Status</button>
+      <button class="tab" data-tab="Communities" onclick="switchTab('Communities',this)">Groups</button>
+    </nav>
+    <div class="list" id="list"></div>
+    <div class="notice">CallZone preview · Messages are demo data</div>
+  </aside>
+  <main class="main" id="main">
+    <section class="welcome">
+      <div class="hero-logo">✦</div>
+      <span class="pill">WELCOME TO CALLZONE</span>
+      <h1>Stay close, wherever you are.</h1>
+      <p>Your chats, calls, status updates and communities will live here. Choose a conversation to preview the interface.</p>
+      <p><strong>Private by design.</strong><br>Account security and real messaging will be enabled when Firebase is connected.</p>
+    </section>
+  </main>
+</div>
+<script>
+const people=[
+ {name:"Aarav Sharma",msg:"Hey! Welcome to CallZone 👋",time:"10:42",initial:"A",color:"#168a78"},
+ {name:"Priya",msg:"That sounds great!",time:"09:18",initial:"P",color:"#b56a9c"},
+ {name:"Family Group",msg:"Mum: Dinner at 8?",time:"Yesterday",initial:"F",color:"#d28b3d"},
+ {name:"Rahul",msg:"Sent a photo",time:"Yesterday",initial:"R",color:"#567db7"},
+ {name:"College Friends",msg:"You: See you tomorrow",time:"Mon",initial:"C",color:"#8a70b5"}
+];
+let currentTab="Chats",activePerson=null;
+const conversations={
+ "Aarav Sharma":[["them","Hey! Welcome to CallZone 👋","10:40"],["mine","Thank you! This looks amazing.","10:41"],["them","Let's start chatting!","10:42"]],
+ "Priya":[["them","That sounds great!","09:18"]],
+ "Family Group":[["them","Mum: Dinner at 8?","Yesterday"]],
+ "Rahul":[["them","Sent a photo","Yesterday"]],
+ "College Friends":[["mine","See you tomorrow","Mon"]]
+};
+function renderList(items=people){
+ const el=document.getElementById("list");
+ if(currentTab==="Chats"){el.innerHTML=items.map(p=>`<div class="person ${activePerson===p.name?'selected':''}" onclick="openChat('${p.name.replace(/'/g,"\\'")}')"><div class="avatar" style="background:${p.color}">${p.initial}</div><div class="person-info"><div class="person-name">${p.name}</div><div class="preview">${p.msg}</div></div><div class="time">${p.time}</div></div>`).join("");}
+ else {
+ const data=currentTab==="Calls"?["📞  Voice calls","🎥  Video calls","↗  Recent calls"]:currentTab==="Status"?["＋  Add my status","🟢  Recent updates","👀  Viewed updates"]:["👥  Create a community","🏡  Family Group","🎓  College Friends"];
+ el.innerHTML=data.map(x=>`<div class="person" onclick="showNotice('${x.replace(/'/g,"")} is a preview item. Connect Firebase to enable it.')"><div class="avatar">${x.slice(0,1)}</div><div class="person-info"><div class="person-name">${x}</div><div class="preview">Available after account setup</div></div></div>`).join("");
+ }
+}
+function switchTab(tab,btn){currentTab=tab;activePerson=null;document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));btn.classList.add("active");renderList();document.getElementById("main").innerHTML=`<div class="sectionhead">${tab}</div><div class="empty"><div style="font-size:42px">✦</div><strong>${tab==="Chats"?"Your conversations":tab}</strong><span>${tab} preview. Firebase setup is needed for live features.</span></div>`;}
+function openChat(name){currentTab="Chats";activePerson=name;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab==="Chats"));renderList();const p=people.find(x=>x.name===name)||people[0];const msgs=conversations[name]||[];document.getElementById("main").innerHTML=`<div class="chathead"><div class="avatar" style="background:${p.color}">${p.initial}</div><div><div class="person-name">${p.name}</div><div class="preview">Demo conversation</div></div><div class="chat-actions"><button class="iconbtn" style="background:var(--mint);color:var(--green)" onclick="showNotice('Voice calling will work after WebRTC and Firebase setup.')">☎</button><button class="iconbtn" style="background:var(--mint);color:var(--green)" onclick="showNotice('Video calling will work after WebRTC and Firebase setup.')">▣</button></div></div><div class="chatbody" id="chatbody">${msgs.map(m=>`<div class="bubble ${m[0]==='mine'?'mine':''}">${escapeHtml(m[1])}<span class="stamp">${m[2]}</span></div>`).join("")}</div><form class="composer" onsubmit="sendMessage(event,'${name.replace(/'/g,"\\'")}')"><input id="message" placeholder="Message" autocomplete="off" aria-label="Message"><button class="send" aria-label="Send">➤</button></form>`;}
+function sendMessage(e,name){e.preventDefault();const input=document.getElementById("message");const value=input.value.trim();if(!value)return;const body=document.getElementById("chatbody");const bubble=document.createElement("div");bubble.className="bubble mine";bubble.textContent=value;const stamp=document.createElement("span");stamp.className="stamp";stamp.textContent="now · demo";bubble.appendChild(stamp);body.appendChild(bubble);body.scrollTop=body.scrollHeight;input.value="";}
+function filterChats(){const q=document.getElementById("search").value.toLowerCase();renderList(people.filter(p=>(p.name+" "+p.msg).toLowerCase().includes(q)));}
+function newChat(){showNotice("New chat and contact search will be enabled after Firebase Authentication and Firestore setup.");}
+function showNotice(msg){alert(msg);}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+renderList();
+</script>
+</body>
+</html>
